@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Redirecting to Glory FM...</title>
+</head>
+<body>
+    <script>
+        // 1. Get the URL parameters (like ?story=story-123)
+        const urlParams = new URLSearchParams(window.location.search);
+        const story = urlParams.get('story');
+        const page = urlParams.get('page') || 'news';
+
+        // 2. Your Google Site "Read News" Page URL
+        const googleSiteUrl = "https://www.radiobayelsa.info/read-news";
+
+        // 3. Construct the destination URL
+        // We pass the story ID to the Google Site so the embed can see it
+        let destination = googleSiteUrl + "?story=" + story;
+
+        // 4. Send the user to the Google Site
+        window.location.href = destination;
+    </script>
+</body>
+</html>
